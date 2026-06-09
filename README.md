@@ -12,7 +12,6 @@ A simple, terminal-based Pomodoro timer to boost your focus and productivity.
 
 ```bash
 uv run main.py start
-uv run main.py stop
 uv run main.py log        # today's sessions
 uv run main.py stats      # weekly summary
 ```
