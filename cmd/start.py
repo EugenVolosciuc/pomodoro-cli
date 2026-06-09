@@ -1,12 +1,18 @@
-from timer import Timer
+from classes.timer import Timer
+from utils.time import get_display_time
+from classes.activity import Activity
 
 
 def start():
-    activity = get_activity()
-
+    activity_name = get_activity_name()
     total_duration_seconds = run_activity_loop()
 
+    activity = Activity(activity_name, total_duration_seconds)
+
+    print(f"{activity.name} activity ended with a duration of {get_display_time(total_duration_seconds)}")
+
     # TODO: Save activity to a JSON file
+    activity.save_to_file()
 
 
 def run_activity_loop() -> int:
@@ -23,7 +29,7 @@ def run_activity_loop() -> int:
         activity_timer.run()
 
     will_pause = get_yes_no_answer(
-        "\033[K🔔 Time's up!\nTake a 5-minute break? Selecting no will end and save the session (y/n):")
+        "\033[K🔔 Time's up!\nTake a 5-minute break?")
 
     if will_pause:
         current_pause_duration = int(0.05 * 60)
@@ -45,13 +51,13 @@ def run_activity_loop() -> int:
     return total_duration_seconds
 
 
-def get_activity() -> str:
+def get_activity_name() -> str:
     print("What are you working on?")
     try:
         activity = input()
         if activity == "":
             print("Add an activity to continue..")
-            get_activity()
+            get_activity_name()
     except KeyboardInterrupt:
         print("Pomodoro CLI was closed, bye!")
         exit()
@@ -60,7 +66,7 @@ def get_activity() -> str:
 
 
 def get_yes_no_answer(prompt: str) -> bool:
-    print(prompt)
+    print(f"{prompt} (y/n):")
     try:
         answer = input()
 
@@ -78,4 +84,5 @@ def get_yes_no_answer(prompt: str) -> bool:
 
 
 def print_timer(timer: Timer):
-    print(f"Time remaining - {timer.get_display_time()}\r", end="", flush=True)
+    print(
+        f"Time remaining - {get_display_time(timer.remaining_time)}\r", end="", flush=True)

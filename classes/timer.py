@@ -30,11 +30,3 @@ class Timer:
 
     def is_running(self) -> bool:
         return self.remaining_time != 0
-
-    def get_display_time(self) -> str:
-        minutes = self.remaining_time // 60
-        seconds = self.remaining_time % 60
-        formatted_minutes = f"0{minutes}" if minutes < 10 else minutes
-        formatted_seconds = f"0{seconds}" if seconds < 10 else seconds
-
-        return f"{formatted_minutes}:{formatted_seconds}"
